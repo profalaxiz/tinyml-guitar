@@ -1,0 +1,13 @@
+{
+  "best_epoch": 12,
+  "epochs_completed": 22,
+  "train_accuracy": 0.6786079836233367,
+  "val_accuracy": 0.5887445887445888,
+  "val_loss": 0.7334073010461155,
+  "val_macro_f1": 0.5833219289779663,
+  "seed": 42,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "patience": 10,
+  "test_loaded": false
+}

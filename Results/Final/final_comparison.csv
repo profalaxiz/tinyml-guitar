@@ -1,0 +1,5 @@
+model,name,validation_accuracy_percent,test_accuracy_percent,test_macro_f1,test_correct,zero_weights,weight_sparsity_percent,parameter_payload_bytes,benchmark_flash_bytes,benchmark_ram_bytes,mean_simulated_latency_ms,speedup_vs_m1
+M1,FP32,76.19,76.7956,0.734963,139,0,0.0,2732,14492,9408,42.66,1.0
+M2,INT8,75.76,76.2431,0.728142,138,4,0.6061,764,7108,3656,19.26,2.215
+M3,Pruned FP32,76.19,77.3481,0.741406,140,330,50.0,2732,14492,9408,40.49,1.0536
+M4,Pruned INT8,74.03,76.2431,0.72841,138,330,50.0,764,7108,3656,19.26,2.215
