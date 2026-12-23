@@ -17,14 +17,23 @@ Target: STM32F103C8 (ARM Cortex-M3, 64 KiB Flash, 20 KiB SRAM, no hardware FPU).
 Python/PyTorch handles data preparation, training, quantization and pruning. Inference is implemented directly in C, without a neural-network runtime.
 
 ```mermaid
-flowchart LR
-    A[WAV and XML annotations] --> B[Onset detection and preprocessing]
-    B --> C[512-sample audio segments]
-    C --> D[1D CNN training]
-    D --> E[Quantization and pruning]
-    E --> F[Export C headers]
-    F --> G[Keil STM32 simulation]
-    G --> H[TIM2 timing and USART1 output]
+flowchart TB
+
+    subgraph P1["Data preparation & model training"]
+        direction LR
+        A["WAV + XML<br/>annotations"] --> B["Onset detection<br/>and preprocessing"]
+        B --> C["512-sample<br/>audio segments"]
+        C --> D["1D CNN<br/>training"]
+    end
+
+    subgraph P2["Model optimization & STM32 deployment"]
+        direction LR
+        E["Quantization<br/>and pruning"] --> F["Export<br/>C headers"]
+        F --> G["Keil STM32<br/>simulation"]
+        G --> H["TIM2 timing and<br/>USART1 output"]
+    end
+
+    P1 --> P2
 ```
 
 ## Dataset and preprocessing
